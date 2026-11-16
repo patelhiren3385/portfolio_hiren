@@ -114,6 +114,33 @@
     if (id === 'serep-control-2020') return window.ControlShowcase.html();
     return window.MountShowcase.html();
   }
+  function provibeExpertDemo() {
+    return `<section id="provibeexpert" class="provibe-feature" aria-labelledby="provibe-title">
+      <header class="provibe-heading">
+        <div><p class="eyebrow">PROVIBEEXPERT / CATERPILLAR TOOL DEMO</p><h4 id="provibe-title">How does engine vibration change with speed and torque?</h4></div>
+        <p class="provibe-intro">From reduced-order models to an engineering interface. This recording follows the C-9.3B workflow from selecting an engine location to reviewing its vibration contours.</p>
+      </header>
+      <div class="provibe-content">
+        <figure class="provibe-player">
+          <video controls playsinline preload="none" poster="assets/videos/provibeexpert-poster.jpg" width="1920" height="1080" aria-label="ProVibeExpert engine vibration tool demonstration" aria-describedby="provibe-caption">
+            <source src="assets/videos/ProVibeExpert_tool_demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this video. <a href="assets/videos/ProVibeExpert_tool_demo.mp4">Open the ProVibeExpert recording</a>.</p>
+          </video>
+          <figcaption id="provibe-caption"><strong>ProVibeExpert · C-9.3B engine</strong><span>Recorded workflow · 3 min 45 s</span></figcaption>
+        </figure>
+        <div class="provibe-notes">
+          <p class="tiny-label">SEE THE WORKFLOW</p>
+          <ol class="provibe-steps">
+            <li><strong>Select a location.</strong><p>Explore the engine model and choose the response point.</p></li>
+            <li><strong>Upload operating data.</strong><p>Bring the input file into the analysis interface.</p></li>
+            <li><strong>Review the response.</strong><p>Generate a vibration-velocity contour across engine speed and torque.</p></li>
+          </ol>
+          <p class="provibe-value"><span class="tiny-label">THE ENGINEERING VALUE</span>Make model outputs accessible for reviewing vibration across the operating range.</p>
+          <a class="text-link" href="assets/videos/ProVibeExpert_tool_demo.mp4" target="_blank" rel="noopener noreferrer">Open full-size video ${icon('arrow')}</a>
+        </div>
+      </div>
+    </section>`;
+  }
   function renderEvidence() {
     const entries = [
       ['pth-fatigue-2026','01','evidence-pcb-digital-twin','PHD / ELECTRONICS RELIABILITY'],
@@ -131,7 +158,7 @@
         return `<article class="question-story research-story" id="${anchor}"><div class="research-intro"><div><p class="story-kicker"><span>${n}</span>${label}</p><h3>${esc(c.question)}</h3></div><p>${esc(intro)}</p></div>${storyVisual(id)}${applicationsStrip(transfers)}</article>`;
       }
       const action = id === 'industrial-intelligence' ? 'bearing-insight' : 'research';
-      return `<article class="question-story" id="${anchor}"><div class="question-copy"><p class="story-kicker"><span>${n}</span>${label}</p><h3>${esc(c.question)}</h3><div class="story-answer"><span class="tiny-label">HOW I SOLVED IT</span><p>${esc(c.solution)}</p></div><p class="story-insight">${esc(c.novelty)}</p><p class="story-industry"><span>INDUSTRIAL VALUE</span>${esc(c.industry_application)}</p><button class="text-link evidence-link" data-${action}="${id}">${esc(c.details_label)} ${icon('arrow')}</button></div><div class="question-proof">${storyVisual(id)}</div></article>`;
+      return `<article class="question-story" id="${anchor}"><div class="question-copy"><p class="story-kicker"><span>${n}</span>${label}</p><h3>${esc(c.question)}</h3><div class="story-answer"><span class="tiny-label">HOW I SOLVED IT</span><p>${esc(c.solution)}</p></div><p class="story-insight">${esc(c.novelty)}</p><p class="story-industry"><span>INDUSTRIAL VALUE</span>${esc(c.industry_application)}</p><button class="text-link evidence-link" data-${action}="${id}">${esc(c.details_label)} ${icon('arrow')}</button>${id === 'industrial-intelligence' ? `<a class="text-link provibe-jump" href="#provibeexpert">Watch the engine-vibration tool demo ${icon('down')}</a>` : ''}</div><div class="question-proof">${storyVisual(id)}</div>${id === 'industrial-intelligence' ? provibeExpertDemo() : ''}</article>`;
     }).join('') + spaceMountHTML();
   }
 

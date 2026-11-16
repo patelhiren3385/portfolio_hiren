@@ -76,3 +76,9 @@ Use Bearing Insight’s bundled `metrics.json` for that app’s numerical output
 - [Choose GitHub Actions as the publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [Custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - [Manage a GitHub profile README](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
+
+## ProVibeExpert recorded demonstration
+
+The Caterpillar selected-work story includes a dedicated `#provibeexpert` section after the bearing application exhibit and before the master's vibration-control work. It presents the supplied C-9.3B engine-vibration recording as industrial reduced-order modelling and NVH software evidence. The chapter navigation is labelled **Industrial tools** to cover both applications.
+
+The original `assets/videos/ProVibeExpert_tool_demo.mp4` is preserved byte for byte (1920 × 1080, H.264/AAC, approximately 3 min 45 s, 6.8 MB). `provibeexpert-poster.jpg` is a resized frame from 02:30, showing the engine and speed–torque contour. Native controls, inline mobile playback, a direct MP4 link and `preload="none"` support playback without downloading the recording on initial page load. The visible description records the demonstrated workflow; it does not claim a measured speedup, validation accuracy or public access to the underlying application.

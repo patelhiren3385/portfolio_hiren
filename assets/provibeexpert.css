@@ -1,0 +1,115 @@
+/* Recorded Caterpillar workflow within the existing industrial-tools story. */
+.provibe-feature {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--sage);
+  scroll-margin-top: 20px;
+}
+.provibe-heading {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+.provibe-heading .eyebrow {
+  margin-bottom: 13px;
+  color: #526245;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.provibe-heading h4 {
+  max-width: 610px;
+  font: 550 clamp(24px, 2.55vw, 35px) / 1.2 var(--head);
+  letter-spacing: -1px;
+}
+.provibe-intro {
+  max-width: 440px;
+  color: #4d5b48;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.provibe-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(220px, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+.provibe-player {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #c9d0be;
+  border-radius: 3px;
+  background: var(--paper);
+}
+.provibe-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #151b16;
+}
+.provibe-player video:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+.provibe-player figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 18px;
+  padding: 13px 16px;
+  color: #59644f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.provibe-player figcaption strong { color: var(--ink); font-weight: 550; }
+.provibe-notes > .tiny-label { color: #526245; font-size: 9px; }
+.provibe-steps {
+  counter-reset: demo-step;
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 20px;
+}
+.provibe-steps li {
+  counter-increment: demo-step;
+  position: relative;
+  padding-left: 31px;
+}
+.provibe-steps li + li { margin-top: 16px; }
+.provibe-steps li::before {
+  content: counter(demo-step, decimal-leading-zero);
+  position: absolute;
+  top: 2px;
+  left: 0;
+  font: 10px / 1.8 var(--mono);
+  color: #61734f;
+}
+.provibe-steps strong { font-size: 13px; font-weight: 600; }
+.provibe-steps p { margin-top: 3px; font-size: 12px; line-height: 1.65; color: #53604b; }
+.provibe-value { padding-top: 15px; border-top: 1px solid #c9d0be; font-size: 12px; line-height: 1.75; color: #46573d; }
+.provibe-value .tiny-label { display: block; margin-bottom: 5px; font-size: 8px; }
+.provibe-notes .text-link { margin-top: 18px; font-size: 11px; }
+.provibe-jump { display: flex; width: fit-content; margin-top: 16px; font-size: 12px; }
+@media (max-width: 1000px) {
+  .provibe-content { grid-template-columns: 1fr; gap: 24px; }
+  .provibe-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .provibe-steps li + li { margin-top: 0; }
+}
+@media (max-width: 700px) {
+  .provibe-heading { grid-template-columns: 1fr; gap: 17px; margin-bottom: 22px; }
+  .provibe-heading .eyebrow { font-size: 8px; }
+  .provibe-heading h4 { font-size: 27px; }
+  .provibe-intro { font-size: 13px; }
+  .provibe-steps { grid-template-columns: 1fr; gap: 16px; }
+  .provibe-player figcaption { padding: 12px; font-size: 10px; }
+}
+@media print {
+  .provibe-player video { display: none; }
+  .provibe-feature { break-inside: avoid; }
+  .provibe-content { grid-template-columns: 1fr; }
+}
